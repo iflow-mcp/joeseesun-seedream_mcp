@@ -8,18 +8,15 @@ from setuptools import setup, find_packages
 with open("README.md", "r", encoding="utf-8") as fh:
     long_description = fh.read()
 
-with open("requirements.txt", "r", encoding="utf-8") as fh:
-    requirements = [line.strip() for line in fh if line.strip() and not line.startswith("#")]
-
 setup(
-    name="seedream-mcp",
+    name="iflow-mcp_joeseesun-seedream_mcp",
     version="1.0.0",
     author="Seedream MCP Team",
     author_email="tengmmvp@qq.com",
     description="基于火山引擎Seedream 4.0 API的MCP工具，支持AI图像生成功能",
     long_description=long_description,
     long_description_content_type="text/markdown",
-    url="https://github.com/tengmmvp/seedream-mcp",
+    url="https://github.com/joeseesun/Seedream_MCP",
     packages=find_packages(),
     classifiers=[
         "Development Status :: 4 - Beta",
@@ -37,7 +34,18 @@ setup(
         "Topic :: Multimedia :: Graphics",
     ],
     python_requires=">=3.8",
-    install_requires=requirements,
+    install_requires=[
+        "mcp>=1.0.0",
+        "pydantic>=2.0.0",
+        "typing-extensions>=4.0.0",
+        "volcengine-python-sdk[ark]>=1.0.0",
+        "aiohttp>=3.8.0",
+        "aiofiles>=23.0.0",
+        "python-dotenv>=1.0.0",
+        "loguru>=0.7.0",
+        "Pillow>=10.0.0",
+        "qiniu>=7.16.0",
+    ],
     entry_points={
         "console_scripts": [
             "seedream-mcp=seedream_mcp.server:main",
